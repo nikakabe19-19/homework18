@@ -1,56 +1,28 @@
-function ticketPrice() {
-    let age = prompt("enterYourAge")
-    let movie = prompt(" regular or 3D")
-    let timeDay = prompt("matinee or evening")
-    let price = 0
-    switch (true) {
-        case (age < 10):
-            console.log(" 10");
+let promptAge = prompt("your age")
+let promptMovie = prompt("regular or 3D")
+let promptTimoOfDay = prompt(" matinee or evening")
+let price = 0
+let ticketPrice = function (age, movie, timeOfDay) {
+    if (age < 10) {
+        price = 5
 
-            break;
-        case (age > 10 && age < 65):
-            console.log("  15");
-
-            break;
-        case (age > 65):
-            console.log(" 10");
-
-            break;
-        default:
-            alert("invalid age")
-            break;
+    } else if (age >= 10 && age < 65) {
+        price = 15
+    }
+    else {
+        (age > 65)
+        price = 10
+    }
+    if (movie === "3D") {
+        price = price + 5
     }
 
-    switch (movie) {
-        case "3D":
-            console.log(" price +5");
-            break;
-
-        default:
-            break;
+    if (timeOfDay === "evening") {
+        price = price + 5
     }
-    switch (timeDay) {
-        case "evening":
-            console.log("price +5");
-            break;
-
-        default:
-            break;
-    }
-
+    return `თქვენი ბილეთის ფასი არის ${price} ლარი`
 
 }
-ticketPrice();
-alert = ("ბილეთის ფასი არის 25 ლარი")
-
-
-
-
-
-
-
-
-
-
+console.log(ticketPrice(promptAge, promptMovie, promptTimoOfDay));
 
 
